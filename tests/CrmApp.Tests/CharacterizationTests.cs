@@ -4,12 +4,17 @@ namespace CrmApp.Tests;
 
 public class PricingCharacterizationTests
 {
+    private readonly PriceCalculator _calc = new(new IPricingRule[]
+    {
+        new StandardPricing(), new PremiumPricing(), new VipPricing()
+    });
+
     [Fact]
     public void Unknown_customer_type_is_priced_like_standard()
     {
         var customer = new Customer { Type = "Gold" };
 
-        Assert.Equal(125, Pricing.Calc(customer, 100));
+        Assert.Equal(125, _calc.Calc(customer, 100));
     }
 
     [Fact]
@@ -17,7 +22,7 @@ public class PricingCharacterizationTests
     {
         var customer = new Customer { Type = "Standard" };
 
-        Assert.Equal(-125, Pricing.Calc(customer, -100));
+        Assert.Equal(-125, _calc.Calc(customer, -100));
     }
 
     [Fact]
@@ -25,7 +30,7 @@ public class PricingCharacterizationTests
     {
         var customer = new Customer { Type = "VIP" };
 
-        Assert.Equal(210, Pricing.Calc(customer, 200));
+        Assert.Equal(210, _calc.Calc(customer, 200));
     }
 }
 
