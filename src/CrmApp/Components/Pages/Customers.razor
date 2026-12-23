@@ -1,7 +1,9 @@
 @page "/"
 @page "/customers"
 @rendermode InteractiveServer
-@inject ICrmService svc
+@inject ICustomerService svc
+@inject IReportService reports
+@inject IWelcomeMailer mailer
 
 <PageTitle>Kunder</PageTitle>
 
@@ -84,7 +86,7 @@
     {
         all = svc.GetAll();
         total = svc.GetTotalValue();
-        stats = svc.Stats();
+        stats = reports.Stats();
         Paginate();
     }
 
@@ -163,12 +165,12 @@
                             tmp.Status = "Lead";
                             tmp.DealValue = dealValue;
                             svc.Add(tmp);
-                            svc.SendWelcomeMail(tmp);
+                            mailer.SendWelcomeMail(tmp);
                         }
                         catch { }
                         msg = "Sparat!";
                         name = ""; email = ""; company = ""; dealValue = 0;
-                        stats = svc.Stats();
+                        stats = reports.Stats();
                         Load();
                     }
                     else { msg = "Ogiltig e-post"; }

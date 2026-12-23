@@ -59,7 +59,7 @@ public class HelpersTests
 [Collection("Store")]
 public class CrmServiceTests
 {
-    private readonly CrmService _svc = new(new InMemoryCustomerRepository(), new InMemoryNoteRepository());
+    private readonly CustomerService _svc = new(new InMemoryCustomerRepository());
 
     public CrmServiceTests()
     {
