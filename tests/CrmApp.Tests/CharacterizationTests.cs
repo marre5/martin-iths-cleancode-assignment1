@@ -2,9 +2,6 @@ using CrmApp;
 
 namespace CrmApp.Tests;
 
-// Karakteriseringstester: låser hur koden beter sig IDAG,
-// på de delar som ska ändras (Pricing och CrmService).
-
 public class PricingCharacterizationTests
 {
     [Fact]
@@ -35,7 +32,7 @@ public class PricingCharacterizationTests
 [Collection("Store")]
 public class CrmServiceCharacterizationTests
 {
-    private readonly CrmService _svc = new();
+    private readonly CrmService _svc = new(new InMemoryCustomerRepository(), new InMemoryNoteRepository());
 
     public CrmServiceCharacterizationTests()
     {
@@ -86,4 +83,4 @@ public class CrmServiceCharacterizationTests
 
         Assert.Contains(result, c => c.Name == "Johanna Tänkt");
     }
-}
+}
